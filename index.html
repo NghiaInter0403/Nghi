@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Mời Tốt Nghiệp - Nguyễn Bé Nghi 🎓</title>
+    
+    <!-- Meta SEO & Social Sharing -->
+    <meta name="description" content="Trân trọng kính mời bạn đến dự Lễ Tốt Nghiệp của Nguyễn Bé Nghi - Ngành Công Nghệ Thực Phẩm K23, Trường Cao đẳng Kinh tế - Kỹ thuật Cần Thơ.">
+    <meta property="og:title" content="Thiệp Mời Tốt Nghiệp - Nguyễn Bé Nghi">
+    <meta property="og:description" content="Hãy cùng chia sẻ khoảnh khắc đáng nhớ trong ngày tốt nghiệp 28/08/2026!">
+    <meta property="og:image" content="img/nghi.jpg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas cho hiệu ứng Cánh hoa & Sparkles rơi nhẹ nhàng -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- =========================================================
+         1. MÀN HÌNH MỞ THIỆP (ENVELOPE COVER SCREEN)
+         ========================================================= -->
+    <div id="envelope-screen" class="envelope-screen">
+        <div class="stars-bg"></div>
+        
+        <div class="envelope-wrapper">
+            <div class="envelope" id="envelope">
+                <!-- Nắp thiệp 3D -->
+                <div class="envelope-flap"></div>
+                
+                <!-- Mặt trước thiệp với con dấu niêm phong (Wax Seal) -->
+                <div class="envelope-front">
+                    <div class="seal-btn" id="seal-trigger">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>MỞ THIỆP</span>
+                    </div>
+                </div>
+
+                <!-- Tấm thiệp bên trong (Nội dung xem trước) -->
+                <div class="invitation-card-inner">
+                    <div class="card-header-logo">
+                        <img src="img/logoctec.png" alt="Logo CTEC" class="school-logo-sm">
+                    </div>
+                    
+                    <div class="card-sub-header">
+                        <span class="decorative-line"></span>
+                        <p class="invite-subtitle">TRÂN TRỌNG KÍNH MỜI</p>
+                        <span class="decorative-line"></span>
+                    </div>
+
+                    <h1 class="invite-main-title">LỄ TỐT NGHIỆP</h1>
+
+                    <div class="invitee-name-box">
+                        <h2 class="invitee-name">Nguyễn Bé Nghi</h2>
+                        <p class="invitee-major">Công Nghệ Thực Phẩm • K23</p>
+                    </div>
+
+                    <div class="invite-date-badge">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>28 • 08 • 2026</span>
+                    </div>
+
+                    <button class="btn-open-invitation" id="btn-open-card">
+                        <span>MỞ THIỆP</span>
+                        <i class="fa-solid fa-envelope-open-text"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <p class="envelope-hint"><i class="fa-solid fa-hand-pointer"></i> Chạm vào nút bên trên để mở thiệp</p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         2. NỘI DUNG CHÍNH (MAIN LANDING PAGE)
+         ========================================================= -->
+    <div id="main-content" class="main-content hidden">
+
+        <!-- HEADER / NAVIGATION -->
+        <header class="site-header">
+            <div class="header-container">
+                <div class="brand">
+                    <img src="img/logoctec.png" alt="Logo CTEC" class="brand-logo">
+                    <span class="brand-text">CTEC Graduation</span>
+                </div>
+                <div class="header-date">
+                    <span class="badge-pink">28.08.2026</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section" id="hero">
+            <div class="container hero-container">
+                <div class="hero-text-content reveal-up">
+                    <div class="badge-pill">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>GRADUATION DAY</span>
+                    </div>
+                    <h1 class="hero-title">Lễ Tốt Nghiệp</h1>
+                    <h2 class="hero-name">Nguyễn Bé Nghi</h2>
+                    <p class="hero-subtext">Chuyên ngành: <strong>Công Nghệ Thực Phẩm</strong> • Khóa <strong>K23</strong></p>
+                    <p class="hero-school">Trường Cao Đẳng Kinh Tế - Kỹ Thuật Cần Thơ</p>
+                    
+                    <blockquote class="hero-quote">
+                        <i class="fa-solid fa-quote-left quote-icon"></i>
+                        "Một hành trình khép lại, một chặng đường mới bắt đầu."
+                    </blockquote>
+
+                    <div class="hero-actions">
+                        <a href="#event-info" class="btn-primary">
+                            <i class="fa-solid fa-calendar-days"></i> Xem Thông Tin
+                        </a>
+                        <a href="tel:0396932730" class="btn-secondary">
+                            <i class="fa-solid fa-phone"></i> Liên Hệ
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image-wrapper reveal-up">
+                    <div class="avatar-frame">
+                        <div class="avatar-glow"></div>
+                        <img src="img/nghi.jpg" alt="Nguyễn Bé Nghi Tốt Nghiệp" class="hero-avatar">
+                        <div class="avatar-decor-badge">
+                            <i class="fa-solid fa-certificate"></i> Cử Nhân K23
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LỜI MỜI (INVITATION MESSAGE SECTION) -->
+        <section class="invitation-section" id="message">
+            <div class="container">
+                <div class="card-invitation-box reveal-up">
+                    <div class="decor-corner top-left"></div>
+                    <div class="decor-corner top-right"></div>
+                    <div class="decor-corner bottom-left"></div>
+                    <div class="decor-corner bottom-right"></div>
+
+                    <div class="invitation-header">
+                        <img src="img/logoctec.png" alt="CTEC Logo" class="invitation-school-logo">
+                        <span class="subtitle-script">Trân trọng kính mời</span>
+                        <h3 class="section-title-serif">Gửi Đến Bạn Thân Yêu</h3>
+                    </div>
+
+                    <div class="invitation-body">
+                        <p class="invitation-text">
+                            <strong>Nguyễn Bé Nghi</strong> rất vui khi được chia sẻ khoảnh khắc đặc biệt này cùng gia đình, bạn bè và những người thân yêu.
+                        </p>
+                        <p class="invitation-text highlight-text">
+                            Trân trọng kính mời bạn đến tham dự và cùng lưu giữ những kỷ niệm đẹp trong ngày tốt nghiệp trọng đại của Bé Nghi.
+                        </p>
+                    </div>
+
+                    <div class="invitation-signature">
+                        <span class="sig-title">Thân mời,</span>
+                        <span class="sig-name">Nguyễn Bé Nghi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- THÔNG TIN SỰ KIỆN (EVENT INFO CARDS) -->
+        <section class="event-section" id="event-info">
+            <div class="container">
+                <div class="section-header text-center reveal-up">
+                    <span class="section-subtitle">THÔNG TIN CHI TIẾT</span>
+                    <h2 class="section-title">Thời Gian & Địa Điểm</h2>
+                    <div class="title-divider">
+                        <span></span><i class="fa-solid fa-heart"></i><span></span>
+                    </div>
+                </div>
+
+                <div class="event-cards-grid">
+                    <!-- Card 1: Ngày -->
+                    <div class="info-card reveal-up">
+                        <div class="card-icon-box">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <h3>Ngày Tốt Nghiệp</h3>
+                        <p class="card-highlight">28 / 08 / 2026</p>
+                        <p class="card-sub">Thứ Sáu</p>
+                    </div>
+
+                    <!-- Card 2: Thời gian -->
+                    <div class="info-card reveal-up" style="animation-delay: 0.1s;">
+                        <div class="card-icon-box">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <h3>Thời Gian</h3>
+                        <p class="card-highlight">09 : 00 AM</p>
+                        <p class="card-sub">Vui lòng đến sớm 15 phút</p>
+                    </div>
+
+                    <!-- Card 3: Địa điểm -->
+                    <div class="info-card reveal-up" style="animation-delay: 0.2s;">
+                        <div class="card-icon-box">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h3>Địa Điểm</h3>
+                        <p class="card-highlight">Hội Trường 500</p>
+                        <p class="card-sub">Trường Cao Đẳng Kinh Tế - Kỹ Thuật Cần Thơ</p>
+                    </div>
+
+                    <!-- Card 4: Ngành học -->
+                    <div class="info-card reveal-up" style="animation-delay: 0.3s;">
+                        <div class="card-icon-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3>Ngành Học</h3>
+                        <p class="card-highlight">Công Nghệ Thực Phẩm</p>
+                        <p class="card-sub">Khóa K23</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN TIMER SECTION -->
+        <section class="countdown-section" id="countdown">
+            <div class="container">
+                <div class="countdown-box reveal-up">
+                    <span class="countdown-tag">ĐẾM NGƯỢC THỜI GIAN</span>
+                    <h2 class="countdown-title">Cùng Chờ Đón Ngày Trọng Đại</h2>
+                    
+                    <div class="countdown-timer" id="timer-display">
+                        <div class="time-block">
+                            <span class="time-val" id="days">00</span>
+                            <span class="time-label">NGÀY</span>
+                        </div>
+                        <div class="time-colon">:</div>
+                        <div class="time-block">
+                            <span class="time-val" id="hours">00</span>
+                            <span class="time-label">GIỜ</span>
+                        </div>
+                        <div class="time-colon">:</div>
+                        <div class="time-block">
+                            <span class="time-val" id="minutes">00</span>
+                            <span class="time-label">PHÚT</span>
+                        </div>
+                        <div class="time-colon">:</div>
+                        <div class="time-block">
+                            <span class="time-val" id="seconds">00</span>
+                            <span class="time-label">GIÂY</span>
+                        </div>
+                    </div>
+
+                    <p id="graduation-passed-msg" class="passed-msg hidden">Hôm nay là ngày tốt nghiệp! 🎓✨</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HÌNH ẢNH NHÂN VẬT (CHARACTER PHOTO SHOWCASE) -->
+        <section class="gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-header text-center reveal-up">
+                    <span class="section-subtitle">KHOẢNH KHẮC ĐÁNG NHỚ</span>
+                    <h2 class="section-title">Tân Cử Nhân K23</h2>
+                    <div class="title-divider">
+                        <span></span><i class="fa-solid fa-sparkles"></i><span></span>
+                    </div>
+                </div>
+
+                <div class="polaroid-wrapper reveal-up">
+                    <div class="polaroid-card">
+                        <div class="polaroid-img-box">
+                            <img src="img/nghi.jpg" alt="Nguyễn Bé Nghi" class="polaroid-img">
+                            <div class="sparkle-spark"></div>
+                        </div>
+                        <div class="polaroid-caption">
+                            <p class="caption-name">Nguyễn Bé Nghi</p>
+                            <p class="caption-detail">Công Nghệ Thực Phẩm • CTEC K23</p>
+                            <span class="caption-date">28.08.2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION LIÊN HỆ (CONTACT ACTION) -->
+        <section class="contact-section" id="contact">
+            <div class="container text-center reveal-up">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+                    <h2>Rất Hân Hạnh Được Đón Tiếp!</h2>
+                    <p>Nếu bạn cần chỉ đường hoặc hỗ trợ thêm thông tin, xin vui lòng liên hệ:</p>
+                    
+                    <a href="tel:0396932730" class="btn-contact-large">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>LIÊN HỆ: 0396 932 730</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="site-footer">
+            <div class="container text-center">
+                <img src="img/logoctec.png" alt="CTEC Logo" class="footer-logo">
+                <h3 class="footer-name">Nguyễn Bé Nghi</h3>
+                <p class="footer-sub">Công Nghệ Thực Phẩm – K23</p>
+                <p class="footer-date">Graduation Day • 28.08.2026</p>
+                <div class="footer-heart">
+                    <span>Made with ♡ for Bé Nghi</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- AUDIO SYSTEM (BGM PLAYER) -->
+    <div class="audio-control-floating" id="audio-control">
+        <button class="audio-btn" id="toggle-audio-btn" aria-label="Bật/Tắt nhạc nền">
+            <div class="audio-waves" id="audio-waves">
+                <span></span><span></span><span></span>
+            </div>
+            <i class="fa-solid fa-music music-icon"></i>
+            <i class="fa-solid fa-volume-xmark mute-icon hidden"></i>
+        </button>
+        <span class="audio-tooltip">Nhạc nền</span>
+    </div>
+
+    <!-- SCRIPT FILE -->
+    <script src="script.js"></script>
+</body>
+</html>
